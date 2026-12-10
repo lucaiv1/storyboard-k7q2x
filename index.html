@@ -91,11 +91,8 @@ tr.playing td{background:#fff1a8!important}tr.playing .pl{background:#111;color:
 tr.now td{background:#eef5ff!important}
 @media print{.np{display:none!important}header{display:none}table{margin:0;width:100%}td.mat{background:#fff}td.img.act{outline:none}td.img svg .el.sel{filter:none}}
 /*BANDE*/
-td.img::before{content:"";position:absolute;inset:0;background:#fff}
-td.img[data-b~="wide"]::before{background:#f3f3f3}
-td.img svg{position:relative}
-body.dk td.img::before{filter:brightness(.2) sepia(1) hue-rotate(185deg) saturate(2.6)}
-@media print{body.dk td.img::before{filter:none}}
+td.img{height:calc(var(--iw)*9/16);min-width:var(--iw)}
+td.img svg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 /*SOMBRE*/
 body.dk td.img{background:transparent}
 body.dk td.img svg .bg{filter:brightness(.2) sepia(1) hue-rotate(185deg) saturate(2.6)}
@@ -620,4 +617,4 @@ sums()}
 document.getElementById("sortdate").onclick=sortDate;
 })();
 </script>
-<script>/*SOMBRE*/(function(){const b=document.getElementById("dkb");if(!b)return;b.onclick=()=>{document.body.classList.toggle("dk");b.textContent=document.body.classList.contains("dk")?"☀ Croquis clairs":"🌙 Croquis sombres"}})();</script></body></html>
+<script>/*SOMBRE*/(function(){const b=document.getElementById("dkb");if(!b)return;b.onclick=()=>{document.body.classList.toggle("dk");b.textContent=document.body.classList.contains("dk")?"☀ Croquis clairs":"🌙 Croquis sombres"}})();</script><script>/*SLICE*/(function(){const f=()=>document.querySelectorAll("td.img svg").forEach(v=>{if(v.getAttribute("preserveAspectRatio")!=="xMidYMid slice")v.setAttribute("preserveAspectRatio","xMidYMid slice")});f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
